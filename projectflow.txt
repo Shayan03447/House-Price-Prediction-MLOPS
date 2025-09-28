@@ -1,0 +1,9 @@
+Create a github repo and clone it in local 
+- Add src folder and add all the component (run individually)
+- Add data, models, reports, directories to .gitignore file
+- git add, commit , push
+
+Setting up dvc pipeline
+- Create dvc.yaml file and add stages to it
+- dvc init and then do dvc repro to test the pipeline automation
+- Now git add commit push

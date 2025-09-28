@@ -1,0 +1,31 @@
+schema: '2.0'
+stages:
+  Data_ingestion:
+    cmd: python src/Data_ingestion.py
+    deps:
+    - path: src/Data_ingestion.py
+      hash: md5
+      md5: daf53e092ec0851cd833361351c2fefc
+      size: 1652
+    outs:
+    - path: Artifacts/ingested_data.csv
+      hash: md5
+      md5: e2727d25f2d2ef8d2735abe99540ec51
+      size: 1444170
+  Data_preprocessing:
+    cmd: python src/Data_preprocessing.py
+    deps:
+    - path: Artifacts/ingested_data.csv
+      hash: md5
+      md5: e2727d25f2d2ef8d2735abe99540ec51
+      size: 1444170
+    - path: src/Data_preprocessing.py
+      hash: md5
+      md5: 99774209d681f9867bc21a982834980a
+      size: 4931
+    outs:
+    - path: Artifacts/Preprocesses
+      hash: md5
+      md5: 9613a3a179723beffa0f132e38cb6f42.dir
+      size: 3511817
+      nfiles: 2

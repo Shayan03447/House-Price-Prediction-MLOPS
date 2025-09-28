@@ -1,0 +1,28 @@
+stages:
+  Data_ingestion:
+    cmd: python src/Data_ingestion.py
+    deps: 
+    - src/Data_ingestion.py
+    outs:
+    - Artifacts/ingested_data.csv
+  Data_preprocessing:
+    cmd: python src/Data_preprocessing.py
+    deps:
+    - Artifacts/ingested_data.csv
+    - src/Data_preprocessing.py
+    outs:
+    - Artifacts/Preprocesses
+  Model_training:
+    cmd: python src/Model_training.py
+    deps:
+    - Artifacts/Preprocesses
+    - src/Model_training.py
+    outs:
+    - Artifacts/Models/best_model.pkl
+  Model_evaluation:
+    cmd: python src/Model_evaluation.py
+    deps:
+    - Artifacts/Models/best_model.pkl
+    - src/Model_evaluation.py
+    outs:
+    - reports/metrics.json

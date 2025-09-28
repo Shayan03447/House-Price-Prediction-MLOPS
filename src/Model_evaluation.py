@@ -4,6 +4,7 @@ import joblib
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 import pandas as pd
 import numpy as np
+import json
 log_dir="log"
 os.makedirs(log_dir, exist_ok=True)
 
@@ -60,11 +61,33 @@ def evaluate_model(model, X_test, y_test):
         logger.info(f"R2 Score: {r2: .4f}")
         logger.info(f"mse: {mse: .4f}")
         logger.info(f"RMSE: {rmse: .4f}")
+        metrics_dict={
+            "r2":r2,
+            "mse":mse,
+            "mae":mae,
+            "rmse":rmse
+        }
+        logger.debug("Model evaluation metrics calculated")
 
-        return {"r2": r2, "mse":mse, "rmse": rmse}
+        return metrics_dict
     except Exception as e:
         logger.error("Error while evaluating the model %s", e)
         raise
+
+def save_metrics(metrics: dict, file_path: str) -> None:
+    "Save the evaluation metrics to a json file"
+    try:
+        os.makedirs(os.path.dirname(file_path), exist_ok=True)
+        with open(file_path, "w") as file:
+            json.dump(metrics, file , indent=4)
+        logger.debug("Metrics saved to: %s", file_path)
+    except Exception as e:
+        logger.error("Error occured while saving the metrics: %s", e)
+        raise
+
+
+
+
 def main():
     try:
         data_path="Artifacts/Preprocesses"
@@ -72,6 +95,7 @@ def main():
         X_test, y_test=load_test_data(data_path)
         model=load_model(model_path)
         metrics=evaluate_model(model, X_test, y_test)
+        save_metrics(metrics, "reports/metrics.json")
         logger.info(f"Evaluation Metrics: {metrics}")
     except Exception as e:
         logger.error("Evaluation_pipeline failed: %s", e)
